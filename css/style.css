@@ -7198,3 +7198,298 @@ body .mio_iframe_id iframe {
   min-height: 0 !important;
   max-height: none !important;
 }
+
+/* === Need to Know More: mobile order heading > image > text > CTA === */
+@media (max-width: 767px) {
+  .know-more-section {
+    padding: 36px 0 !important;
+  }
+
+  .know-more-section .know-more-inner {
+    display: flex !important;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0 !important;
+    text-align: center;
+  }
+
+  .know-more-section .know-more-content {
+    display: contents;
+  }
+
+  .know-more-section .know-more-title { order: 1; margin: 0 0 18px; line-height: 1.25; }
+  .know-more-section .know-more-media { order: 2; margin: 0 0 20px; }
+  .know-more-section .know-more-lead  { order: 3; margin: 0 0 10px; }
+  .know-more-section .know-more-text  { order: 4; margin: 0 0 24px; }
+  .know-more-section .know-more-cta   { order: 5; align-self: center; min-height: 56px; }
+}
+
+/* === Programme Highlights: one card per click === */
+.features-section .features-slide {
+  display: contents !important;
+}
+
+.features-section .features-slider-viewport {
+  gap: 16px !important;
+}
+
+.features-section .feature-card {
+  flex: 0 0 calc((100% - 32px) / 3);
+  scroll-snap-align: start;
+  scroll-snap-stop: always;
+}
+
+@media screen and (min-width: 768px) and (max-width: 1199px) {
+  .features-section .feature-card {
+    flex-basis: calc((100% - 16px) / 2);
+  }
+}
+
+/* Blue shade only: fully covers the white fade baked into the card images */
+.features-section .card-overlay {
+  top: 0;
+  background: linear-gradient(180deg,
+    rgba(5, 25, 136, 0) 32%,
+    rgba(5, 25, 136, 0.7) 50%,
+    #051988 63%,
+    #051988 100%) !important;
+}
+
+/* crop off the grey edge shadow that is part of the image files */
+.features-section .card-img {
+  transform: scale(1.05);
+  transform-origin: left top;
+}
+
+/* === Video: play button and caption sit on top of the thumbnail === */
+.video-section { padding: 40px 0; }
+.video-box { position: relative; max-width: 880px; margin: 0 auto; border-radius: 40px; overflow: hidden; }
+.video-bg { display: block; width: 100%; height: auto; border-radius: 40px; }
+
+.video-box .play-btn {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 80px;
+  height: 80px;
+  padding-left: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.92);
+  color: #6a0dad;
+  font-size: 28px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+  transition: transform 0.2s ease;
+}
+
+.video-box:hover .play-btn { transform: translate(-50%, -50%) scale(1.1); }
+
+.video-box .video-text {
+  position: absolute;
+  bottom: 28px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: max-content;
+  max-width: calc(100% - 24px);
+  padding: 10px 28px;
+  border-radius: 30px;
+  background: rgba(255, 255, 255, 0.95);
+  color: #0d1b73;
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.3;
+  text-align: center;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.2);
+}
+
+@media screen and (max-width: 575px) {
+  .video-section { padding: 28px 0; }
+  .video-box, .video-bg { border-radius: 18px; }
+  .video-box .play-btn { top: 42%; width: 50px; height: 50px; font-size: 18px; padding-left: 4px; }
+  .video-box .video-text { bottom: 8px; padding: 5px 12px; font-size: 11px; }
+}
+
+/* === Career Avenues: heading on one line === */
+.career-pathways-title { white-space: nowrap; }
+
+/* === Who Should Apply: single row, slider when cards do not fit === */
+.programme-for-slider { position: relative; }
+
+.programme-for-section .programme-for-grid {
+  display: flex !important;
+  flex-wrap: nowrap;
+  gap: 16px !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  margin: 0 !important;
+  padding: 36px 0 24px !important;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+}
+
+.programme-for-section .programme-for-grid::-webkit-scrollbar { display: none; }
+
+.programme-for-section .programme-for-card {
+  flex: 0 0 calc((100% - 80px) / 6);
+  width: auto !important;
+  min-width: 0;
+  min-height: 0;
+  padding-left: 12px;
+  padding-right: 12px;
+  scroll-snap-align: start;
+  overflow-wrap: break-word;
+}
+
+.programme-for-slider.is-scrollable { padding: 0 44px; }
+
+.programme-for-arrow {
+  display: none;
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 36px;
+  height: 36px;
+  align-items: center;
+  justify-content: center;
+  border: 0;
+  border-radius: 50%;
+  background: #2e1a8b;
+  color: #fff;
+  font-size: 17px;
+  cursor: pointer;
+}
+
+.programme-for-arrow.prev { left: 0; }
+.programme-for-arrow.next { right: 0; }
+.programme-for-arrow:disabled { opacity: 0.35; cursor: default; }
+.programme-for-slider.is-scrollable .programme-for-arrow { display: flex; }
+
+@media screen and (max-width: 1199px) {
+  .programme-for-section .programme-for-card { flex-basis: calc((100% - 48px) / 4); }
+}
+
+@media screen and (max-width: 991px) {
+  .programme-for-section .programme-for-card { flex-basis: calc((100% - 32px) / 3); }
+}
+
+@media screen and (max-width: 767px) {
+  .programme-for-section .programme-for-card { flex-basis: calc((100% - 16px) / 2); }
+}
+
+@media screen and (max-width: 575px) {
+  .programme-for-section .programme-for-card { flex-basis: 100%; }
+}
+
+/* === Accreditations & Recognitions: equal cards in one sliding row === */
+.accred-slider { position: relative; padding: 0 48px; }
+
+.accred-track {
+  display: flex;
+  gap: 16px;
+  overflow-x: auto;
+  padding: 12px 0 20px;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+}
+
+.accred-track::-webkit-scrollbar { display: none; }
+
+.accred-card {
+  flex: 0 0 calc((100% - 64px) / 5);
+  aspect-ratio: 1;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  border: 2px solid #fff;
+  border-radius: 24px;
+  background: linear-gradient(135deg, #0b1970 0%, #4b0092 48%, #00a9c4 120%);
+  box-shadow: 0 8px 22px rgba(26, 35, 126, 0.18);
+  color: #fff;
+  text-align: center;
+  scroll-snap-align: start;
+  transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+}
+
+.accred-card img { width: 100%; height: 100%; object-fit: contain; }
+
+/* older gold-on-black artwork: drop the black, keep a margin */
+.accred-card img[src$=".png"] { padding: 14px; box-sizing: border-box; mix-blend-mode: lighten; }
+
+.accred-card--text { padding: 16px; container-type: inline-size; }
+.accred-card--text h3 { margin: 0 0 8px; color: #ffd978; font-size: 8cqw; font-weight: 800; line-height: 1.25; }
+.accred-card--text p { margin: 0; font-size: 5.6cqw; line-height: 1.45; }
+
+@media (hover: hover) {
+  .accred-card:hover {
+    transform: scale(1.04);
+    border-color: #f0c775;
+    box-shadow: 0 14px 30px rgba(26, 35, 126, 0.34);
+  }
+}
+
+.accred-track { padding-left: 8px; padding-right: 8px; scroll-padding-inline: 8px; }
+
+.accred-arrow {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 40px;
+  height: 40px;
+  border: 0;
+  border-radius: 50%;
+  background: #2e1a8b;
+  color: #fff;
+  font-size: 18px;
+  cursor: pointer;
+}
+
+.accred-arrow.prev { left: 4px; }
+.accred-arrow.next { right: 4px; }
+.accred-arrow:disabled { opacity: 0.35; cursor: default; }
+
+@media screen and (max-width: 1199px) {
+  .accred-card { flex-basis: calc((100% - 48px) / 4); }
+}
+
+@media screen and (max-width: 991px) {
+  .accred-card { flex-basis: calc((100% - 32px) / 3); }
+}
+
+@media screen and (max-width: 767px) {
+  .accred-card { flex-basis: calc((100% - 16px) / 2); }
+}
+
+@media screen and (max-width: 575px) {
+  .accred-slider { padding: 0 34px; }
+  .accred-card { flex-basis: 100%; }
+  .accred-arrow { width: 32px; height: 32px; font-size: 14px; }
+  .accred-arrow.prev { left: 0; }
+  .accred-arrow.next { right: 0; }
+}
+
+/* === Hero, mobile and tablet: no empty space around the educator === */
+@media screen and (max-width: 991px) {
+  .hero-section .hero-center { margin: 0 0 -13px !important; position: relative; z-index: 2; }
+  .hero-section .hero-student-stack picture { display: flex; justify-content: center; width: 100%; }
+  .hero-section .hero-student-img {
+    display: block;
+    width: auto !important;
+    max-width: 90% !important;
+    height: clamp(200px, 58vw, 300px) !important;
+    max-height: none !important;
+    margin: 0 auto !important;
+    object-fit: contain;
+    transform: none !important;
+  }
+  /* the form card sits flush under the figure */
+  .hero-section .hero-center,
+  .hero-section .hero-student-stack { padding-bottom: 0 !important; }
+  .hero-section .hero-right { margin-top: 0 !important; padding-top: 0 !important; }
+}
