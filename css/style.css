@@ -7422,9 +7422,6 @@ body .mio_iframe_id iframe {
 /* older gold-on-black artwork: drop the black, keep a margin */
 .accred-card img[src$=".png"] { padding: 14px; box-sizing: border-box; mix-blend-mode: lighten; }
 
-.accred-card--text { padding: 16px; container-type: inline-size; }
-.accred-card--text h3 { margin: 0 0 8px; color: #ffd978; font-size: 8cqw; font-weight: 800; line-height: 1.25; }
-.accred-card--text p { margin: 0; font-size: 5.6cqw; line-height: 1.45; }
 
 @media (hover: hover) {
   .accred-card:hover {
